@@ -9,8 +9,10 @@ import { patternSchema } from './pattern.ts';
 import { argTemplateSchema, templateStringSchema } from './template.ts';
 
 /**
- * The manifest schema's major version. The schema rejects unknown keys, so adding a key
- * raises it; a host refuses a manifest newer than itself and asks to be updated.
+ * The manifest schema's major version. Breaking schema changes raise it so an older host
+ * refuses the manifest and asks to be updated. Additive optional keys (such as
+ * `transport.usageComplete`) keep the major version; an older host that does not know the
+ * key rejects a manifest using it as an unrecognized key until the host is updated.
  */
 export const MANIFEST_SCHEMA_VERSION = 1;
 

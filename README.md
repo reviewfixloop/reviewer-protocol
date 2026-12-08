@@ -87,7 +87,7 @@ A manifest is a JSONC file validated by a schema that rejects unknown keys. It h
 - A rule applies to a line that satisfies `match` (every JSON Pointer equals its value, or one of its values) and does not satisfy `unless`; with `each`, it emits one event per element of the named array that satisfies `itemMatch`.
 - A process that ends without a mapped `turn_end` ends its turn by its exit status.
 - `failures` classify a failure the harness did not classify itself. Each pattern is tried on the failure message followed by the end of standard error, and the match that starts latest decides.
-- `"transport": { "type": "acp", ... }` launches the harness's ACP server instead; `"native": true` marks a kind B harness, and `"usageComplete": true` on a non-native ACP transport tells the host that the server's `PromptResponse.usage` covers every model call of the turn in the protocol's token meaning.
+- `"transport": { "type": "acp", ... }` launches the harness's ACP server instead; `"native": true` marks a kind B harness, and `"usageComplete": true` on a non-native ACP transport tells the host that the server's `PromptResponse.usage` covers every model call of that turn alone (a per-turn delta, not the session's running total) in the protocol's token meaning.
 - `resolver` overrides the launch for a harness that is asked to fix what the reviewers found.
 - `sandbox` lets a host run the harness in a sandbox that confines it to the working copy, its scratch and temporary directories, and the tools on PATH, gives it its own home directory, and lets it reach only the hosts allowed. `passEnv` names the variables of the user's environment passed in unchanged, `signInEnv` the ones passed likewise that the harness signs in with (a host leaves the harness out of a sandboxed run while none is set), both kept in a sandbox even where `env.unset` names them, `setEnv` sets variables in the sandbox alone, and `domains` lists the hosts the harness connects to (`*.` and a domain covers the hosts under it). A host refuses to sandbox a harness whose manifest has no `sandbox`.
 
@@ -128,7 +128,7 @@ The package follows [semantic versioning](https://semver.org): a release that br
 
 - The protocol and the manifest schema each carry an integer major version (`REVIEWER_PROTOCOL_VERSION`, `MANIFEST_SCHEMA_VERSION`).
 - Adding an optional field or a `failure.kind` to the protocol does not raise its major: a host ignores unknown fields and reads an unknown kind as `unknown`.
-- The manifest schema rejects unknown keys, so adding a key raises its version. A host refuses a manifest newer than itself and asks to be updated.
+- Breaking manifest schema changes raise `MANIFEST_SCHEMA_VERSION`, and an older host refuses a manifest with a newer schema version and asks to be updated. Additive optional keys keep the major version so existing manifests stay valid; because the schema rejects unknown keys, an older host rejects a manifest that uses a newly added optional key as an unrecognized key until the host is updated.
 - A host may stop accepting a previous major as soon as it supports a new one.
 
 ## License
