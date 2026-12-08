@@ -42,7 +42,30 @@ describe('parseManifest', () => {
       parseManifest(MANIFEST.replace('{{prompt}}', String.raw`{\"a\":{\"p\":{{prompt | json}}}}`)).transport
     ).toBeDefined();
   });
+
+  it('allows usageComplete on non-native ACP transports and rejects it on native ones', () => {
+    expect(parseManifest(acpManifest(false, true)).transport).toMatchObject({
+      type: 'acp',
+      native: false,
+      usageComplete: true,
+    });
+    expect(() => parseManifest(acpManifest(true, true))).toThrow(/non-native ACP/);
+  });
 });
+
+function acpManifest(native: boolean, usageComplete?: boolean): string {
+  return JSON.stringify({
+    schema: 1,
+    id: 'acp-example',
+    command: 'acp-example',
+    transport: {
+      type: 'acp',
+      args: ['acp'],
+      native,
+      ...(usageComplete === undefined ? {} : { usageComplete }),
+    },
+  });
+}
 
 describe('manifestHash', () => {
   it('ignores formatting, comments, key order, and display', async () => {

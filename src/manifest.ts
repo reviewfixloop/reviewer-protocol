@@ -210,6 +210,13 @@ const acpTransportSchema = z.strictObject({
    * per-turn usage the host reads from the prompt response when it carries one.
    */
   native: z.boolean(),
+  /**
+   * True for a non-native ACP server whose `PromptResponse.usage` covers every model call of
+   * the turn as a per-turn delta in the protocol's token meaning (`input` excluding cache reads
+   * and writes, `output` including reasoning). Omitted or false leaves stock ACP usage marked
+   * incomplete.
+   */
+  usageComplete: z.boolean().optional(),
 });
 
 /** A host name the harness connects to, or `*.` and a domain for every host under it. */
@@ -297,6 +304,12 @@ export const manifestSchema = z
       });
     }
     if (transport.type === 'jsonl') checkUsageDeclarations(transport, context);
+    if (transport.type === 'acp' && transport.native && transport.usageComplete !== undefined) {
+      context.addIssue({
+        code: 'custom',
+        message: '"usageComplete" applies only to a non-native ACP transport (a native agent reports it in _meta)',
+      });
+    }
     const { models } = manifest;
     if (
       models?.defaultEffort !== undefined &&
