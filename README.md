@@ -128,7 +128,7 @@ The package follows [semantic versioning](https://semver.org): a release that br
 
 - The protocol and the manifest schema each carry an integer major version (`REVIEWER_PROTOCOL_VERSION`, `MANIFEST_SCHEMA_VERSION`).
 - Adding an optional field or a `failure.kind` to the protocol does not raise its major: a host ignores unknown fields and reads an unknown kind as `unknown`.
-- The manifest schema rejects unknown keys, so adding a key raises its version. A host refuses a manifest newer than itself and asks to be updated.
+- Breaking manifest schema changes raise `MANIFEST_SCHEMA_VERSION`, and an older host refuses a manifest with a newer schema version and asks to be updated. Additive optional keys keep the major version so existing manifests stay valid; because the schema rejects unknown keys, an older host rejects a manifest that uses a newly added optional key as an unrecognized key until the host is updated.
 - A host may stop accepting a previous major as soon as it supports a new one.
 
 ## License
