@@ -26,11 +26,17 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "format": "oxfmt",
-    "lint": "oxlint --type-aware --deny-warnings && oxfmt --check",
+    "format": "bun wb lint --format",
+    "lint": "bun wb lint",
     "prepublishOnly": "bun run build",
-    "test": "bun test",
-    "typecheck": "tsc --noEmit"
+    "test": "bun wb test",
+    "typecheck": "bun wb typecheck",
+    "cleanup": "bun wb lint --fix --format",
+    "lint-fix": "bun wb lint --fix",
+    "verify": "bun wb verify",
+    "verify-full": "bun wb verify --full",
+    "test/ci": "bun wb test-on-ci",
+    "prepare": "(bun lefthook install || true) && (test ! -f .lefthook/normalize-bun-lockfile.sh || bash .lefthook/normalize-bun-lockfile.sh)"
   },
   "dependencies": {
     "jsonc-parser": "3.3.1",
@@ -38,13 +44,17 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@semantic-release/commit-analyzer": "13.0.1",
+    "@semantic-release/github": "12.0.11",
+    "@semantic-release/npm": "13.2.0",
+    "@semantic-release/release-notes-generator": "14.1.1",
     "@tsconfig/bun": "1.0.11",
-    "@types/bun": "1.4.4",
+    "@types/bun": "1.4.5",
     "@willbooster/oxlint-config": "1.4.9",
-    "conventional-changelog-conventionalcommits": "10.4.0",
-    "oxfmt": "0.79.0",
-    "oxlint": "1.94.0",
-    "oxlint-tsgolint": "7.0.2007",
+    "@willbooster/wb": "24.4.1",
+    "lefthook": "2.2.4",
+    "oxlint": "1.96.0",
+    "oxlint-tsgolint": "7.0.2009",
     "semantic-release": "25.0.9",
     "typescript": "7.0.2"
   }
