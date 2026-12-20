@@ -4,7 +4,7 @@
 [![license](https://img.shields.io/npm/l/reviewer-protocol.svg)](https://www.npmjs.com/package/reviewer-protocol)
 [![Test](https://github.com/reviewfixloop/reviewer-protocol/actions/workflows/test.yml/badge.svg)](https://github.com/reviewfixloop/reviewer-protocol/actions/workflows/test.yml)
 [![semantic-release](https://img.shields.io/badge/%20%20%F0%9F%93%A6%F0%9F%9A%80-semantic--release-e10079.svg)](https://github.com/semantic-release/semantic-release)
-[![wbfy](https://img.shields.io/badge/wbfy-22.10.0-1e90ff.svg)](https://github.com/WillBooster/shared/tree/main/packages/wbfy)
+[![wbfy](https://img.shields.io/badge/wbfy-22.13.0-1e90ff.svg)](https://github.com/WillBooster/shared/tree/main/packages/wbfy)
 
 The Reviewer Protocol connects a _reviewer_ — a coding-agent harness asked to review a change — to a _host_ that orchestrates reviews. A reviewer always runs as its own process, so it can be written in any language and stays isolated from the host.
 
